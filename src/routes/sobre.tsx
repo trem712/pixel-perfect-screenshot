@@ -1,0 +1,9 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
+import { ArrowRight, Route as RouteIcon } from 'lucide-react';
+import { PageIntro, BenefitsSection, CategoriesSection, TravelCta } from '@/components/travel/sections';
+import { Button } from '@/components/ui/button';
+import hero from '@/assets/expresso-hero.asset.json';
+import { pageMeta } from '@/lib/travel';
+export const Route = createFileRoute('/sobre')({ head: () => pageMeta('Sobre a Expresso do Sul', 'Um convite para conhecer novos caminhos e planejar viagens com praticidade. Saiba mais sobre a proposta deste site.'), component: Sobre });
+function Sobre() { return <><PageIntro label="Sobre nós" title="Novos caminhos. Boas histórias." description="A próxima viagem começa muito antes de embarcar. Começa com a vontade de descobrir." /><section className="container about-section section-space"><img src={hero.url} alt="Imagem ilustrativa de ônibus em uma estrada entre montanhas" /><div><span className="eyebrow"><RouteIcon size={17} /> EXPRESSO DO SUL</span><h2>Conectando você à<br />sua próxima viagem.</h2><p>Aqui, você encontra inspiração para explorar destinos do Sul e do Sudeste, comparar preços demonstrativos e organizar sua solicitação de informações com praticidade.</p><p>Escolha uma rota, informe a data e prepare sua mensagem para o atendimento. A disponibilidade, as categorias, os horários e os valores finais precisam ser confirmados antes da viagem.</p><Button asChild className="btn-red"><Link to="/passagens">Planejar minha viagem <ArrowRight size={17} /></Link></Button><small>Imagem ilustrativa. Informações institucionais adicionais serão publicadas após a confirmação do proprietário.</small></div></section><BenefitsSection /><CategoriesSection /><TravelCta /></>; }

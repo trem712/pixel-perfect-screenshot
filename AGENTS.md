@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the website on TanStack Start with reusable presentation sections in `src/components/travel`; route modules compose sections so the owner can maintain pages independently.
+- Keep routes, demonstrative prices, destination descriptions and contact configuration in `src/lib/travel.ts`; one source prevents conflicting values across consultation, cards and WhatsApp messages.
+- This website requests information through user-initiated WhatsApp links only, with no account, checkout or stored submissions; the requested workflow requires no database.

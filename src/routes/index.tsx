@@ -1,23 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { z } from 'zod';
+import { BookingForm } from '@/components/travel/booking-form';
+import { Hero, OffersSection, DestinationsSection, CategoriesSection, BenefitsSection, FaqSection, TravelCta } from '@/components/travel/sections';
+import { pageMeta } from '@/lib/travel';
 export const Route = createFileRoute("/")({
+  validateSearch: z.object({ filtro: z.string().optional() }),
+  head: () => pageMeta('Viaje mais longe. Pague menos.', 'Descubra destinos no Sul e Sudeste, consulte preços demonstrativos e planeje sua próxima viagem com a Expresso do Sul.'),
   component: Index,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const { filtro } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  return <><Hero /><div className="container booking-overlap"><BookingForm /></div><OffersSection /><DestinationsSection filter={filtro ?? 'Todos'} onFilter={value => navigate({ to: '.', search: value === 'Todos' ? {} : { filtro: value }, resetScroll: false })} /><CategoriesSection /><BenefitsSection /><FaqSection /><TravelCta /></>;
 }
