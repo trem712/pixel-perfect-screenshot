@@ -13,7 +13,7 @@ import semiLeito from '@/assets/semi-leito.asset.json';
 import leito from '@/assets/leito.asset.json';
 
 // Configure with country code + area code + number, digits only. Empty until approved.
-export const WHATSAPP_NUMBER: string = '';
+export const WHATSAPP_NUMBER: string = '5511967174108';
 export const SOCIAL_LINKS: { name: string; url: string }[] = [];
 export const destinations = [
   { id: 'florianopolis', name: 'Florianópolis', state: 'Santa Catarina', uf: 'SC', image: floripa.url, description: 'Entre a Ponte Hercílio Luz e praias de águas cristalinas, descubra os encantos da Ilha da Magia.' },
@@ -57,6 +57,7 @@ export const faqs = [
   { question: 'Como confirmar minha viagem?', answer: 'A consulta no site não reserva, emite ou confirma passagens. Confirme o valor final, a disponibilidade, o horário e as condições diretamente com o atendimento antes de viajar.' },
 ];
 export function money(value: number) { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value); }
+export function discountedPrice(value: number) { return Math.round(value * 90) / 100; }
 export function localToday(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
 export function findOffer(origin: string, destination: string) { return offers.find(o => o.origin === origin && o.destination === destination); }
 export function filterDestinations(state: string) { return states.includes(state) && state !== 'Todos' ? destinations.filter(d => d.state === state) : destinations; }
@@ -73,8 +74,9 @@ export type Booking = z.infer<ReturnType<typeof bookingSchema>>;
 export function whatsappMessage(input: Booking) {
   const data = bookingSchema().parse(input);
   const price = findOffer(data.origin, data.destination)?.price;
+  const promotionalPrice = price === undefined ? undefined : discountedPrice(price);
   const formattedDate = data.date.split('-').reverse().join('/');
-  return `Olá! Gostaria de solicitar informações sobre uma passagem da Expresso do Sul.\n\nOrigem: ${data.origin}\nDestino: ${data.destination}\nData da viagem: ${formattedDate}\nQuantidade de passagens: ${data.tickets}\nQuantidade de passageiros: ${data.passengers}\nPreço demonstrativo: ${price === undefined ? 'A consultar' : `${money(price)} por passagem`}\n\nGostaria de confirmar disponibilidade e valores.`;
+  return `Olá! Gostaria de solicitar informações sobre uma passagem da Expresso do Sul.\n\nOrigem: ${data.origin}\nDestino: ${data.destination}\nData da viagem: ${formattedDate}\nQuantidade de passagens: ${data.tickets}\nQuantidade de passageiros: ${data.passengers}\nPreço demonstrativo: ${price === undefined ? 'A consultar' : `${money(promotionalPrice!)} por passagem (10% de desconto; preço anterior ${money(price)})`}\n\nGostaria de confirmar disponibilidade e valores.`;
 }
 export function whatsappUrl(message: string, number = WHATSAPP_NUMBER) {
   if (!/^\d{10,15}$/.test(number)) return null;
