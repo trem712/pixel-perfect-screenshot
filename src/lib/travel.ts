@@ -13,7 +13,7 @@ import semiLeito from '@/assets/semi-leito.asset.json';
 import leito from '@/assets/leito.asset.json';
 
 // Link direto de atendimento pelo WhatsApp.
-export const WHATSAPP_LINK = 'https://wa.me/5511967174108?text=Ol%C3%A1!%20Tenho%20interesse%20em%20uma%20viagem%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20destinos%2C%20valores%20e%20disponibilidade.';
+export const WHATSAPP_LINK = 'https://api.whatsapp.com/send/?phone=5511967174108&text=Ol%C3%A1%21+Tenho+interesse+em+uma+viagem+e+gostaria+de+saber+mais+sobre+os+destinos%2C+valores+e+disponibilidade.&type=phone_number&app_absent=0';
 export const SOCIAL_LINKS: { name: string; url: string }[] = [];
 export const destinations = [
   { id: 'florianopolis', name: 'Florianópolis', state: 'Santa Catarina', uf: 'SC', image: floripa.url, description: 'Entre a Ponte Hercílio Luz e praias de águas cristalinas, descubra os encantos da Ilha da Magia.' },
