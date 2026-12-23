@@ -12,8 +12,8 @@ import executivo from '@/assets/executivo.asset.json';
 import semiLeito from '@/assets/semi-leito.asset.json';
 import leito from '@/assets/leito.asset.json';
 
-// Configure with country code + area code + number, digits only. Empty until approved.
-export const WHATSAPP_NUMBER: string = '5511967174108';
+// Link direto de atendimento pelo WhatsApp.
+export const WHATSAPP_LINK = 'https://wa.me/5511967174108?text=Ol%C3%A1!%20Tenho%20interesse%20em%20uma%20viagem%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20destinos%2C%20valores%20e%20disponibilidade.';
 export const SOCIAL_LINKS: { name: string; url: string }[] = [];
 export const destinations = [
   { id: 'florianopolis', name: 'Florianópolis', state: 'Santa Catarina', uf: 'SC', image: floripa.url, description: 'Entre a Ponte Hercílio Luz e praias de águas cristalinas, descubra os encantos da Ilha da Magia.' },
@@ -52,7 +52,7 @@ export const categories = [
 export const faqs = [
   { question: 'Como solicitar uma passagem?', answer: 'Selecione a origem, o destino, a data e as quantidades no formulário. Consulte o preço demonstrativo e use “Solicitar pelo WhatsApp”. Quando o atendimento estiver configurado, a mensagem será aberta para você revisar e enviar.' },
   { question: 'Como consultar os preços?', answer: 'Escolha uma das rotas apresentadas e consulte as ofertas. Todos os valores exibidos são demonstrativos: preços finais, horários e disponibilidade devem ser confirmados com o atendimento.' },
-  { question: 'Como funciona o atendimento?', answer: 'A solicitação de informações será realizada pelo WhatsApp. O canal está em preparação e aparecerá como disponível assim que o número oficial for configurado. Não há prazo de resposta confirmado.' },
+  { question: 'Como funciona o atendimento?', answer: 'A solicitação de informações será realizada pelo WhatsApp. O atendimento é feito pelo link oficial do WhatsApp. Consulte disponibilidade, horários e valores diretamente com a equipe.' },
   { question: 'Posso solicitar várias passagens?', answer: 'Sim. Informe a quantidade de passagens e de passageiros no formulário para incluí-las na sua mensagem. O atendimento deverá confirmar as condições e a disponibilidade para o grupo.' },
   { question: 'Como confirmar minha viagem?', answer: 'A consulta no site não reserva, emite ou confirma passagens. Confirme o valor final, a disponibilidade, o horário e as condições diretamente com o atendimento antes de viajar.' },
 ];
@@ -78,11 +78,7 @@ export function whatsappMessage(input: Booking) {
   const formattedDate = data.date.split('-').reverse().join('/');
   return `Olá! Gostaria de solicitar informações sobre uma passagem da Expresso do Sul.\n\nOrigem: ${data.origin}\nDestino: ${data.destination}\nData da viagem: ${formattedDate}\nQuantidade de passagens: ${data.tickets}\nQuantidade de passageiros: ${data.passengers}\nPreço demonstrativo: ${price === undefined ? 'A consultar' : `${money(promotionalPrice!)} por passagem (10% de desconto; preço anterior ${money(price)})`}\n\nGostaria de confirmar disponibilidade e valores.`;
 }
-export function whatsappUrl(message: string, number = WHATSAPP_NUMBER) {
-  if (!/^\d{10,15}$/.test(number)) return null;
-  const validMessage = z.string().trim().min(1).max(2000).parse(message);
-  return `https://wa.me/${number}?text=${encodeURIComponent(validMessage)}`;
-}
+export function whatsappUrl(_message: string) { return WHATSAPP_LINK; }
 export function pageMeta(title: string, description: string) {
   return { meta: [{ title: `${title} | Expresso do Sul` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} | Expresso do Sul` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] };
 }
