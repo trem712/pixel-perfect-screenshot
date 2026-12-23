@@ -96,6 +96,7 @@ h1,h2,h3 { font-family: var(--font-heading); }
 .search-result h3 { display: flex; align-items: center; gap: 10px; font-size: 19px; margin: 9px 0; }
 .search-result p { color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
 .search-result small { display: block; margin-top: 14px; color: var(--muted-foreground); }
+.search-result .old-price { display: block; color: var(--muted-foreground); font-size: 13px; text-decoration: line-through; margin-top: 10px; }
 .search-result strong { display: block; color: var(--destructive); font-size: 26px; margin: 2px 0 8px; }
 .search-result .result-disclaimer { font-size: 11px; }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 25px; margin-bottom: 30px; }
@@ -120,6 +121,7 @@ h2 { color: var(--primary); font-size: 31px; font-weight: 800; letter-spacing: -
 .offer-body h3 svg { color: var(--destructive); flex-shrink: 0; width: 15px; }
 .offer-price { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); margin-top: 17px; padding-top: 15px; }
 .offer-price div>span { font-size: 10px; color: var(--muted-foreground); display: block; }
+.offer-price del { display: block; color: var(--muted-foreground); font-size: 11px; text-decoration: line-through; margin-top: 5px; }
 .offer-price strong { color: var(--destructive); font-family: var(--font-heading); font-weight: 800; font-size: 27px; display: block; letter-spacing: -.6px; margin: 3px 0; }
 .offer-price small { color: var(--muted-foreground); font-size: 8px; }
 .price-decoration { background: var(--secondary); border-radius: 50%; width: 32px; height: 32px; display: grid; place-items: center; color: var(--primary); }
