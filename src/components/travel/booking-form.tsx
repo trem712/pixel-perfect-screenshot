@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowRightLeft, MapPin, CalendarDays, Ticket, Users, Search, Info, MessageCircle } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { bookingSchema, cities, findOffer, localToday, money, whatsappMessage, whatsappUrl, type Booking } from '@/lib/travel';
+import { bookingSchema, cities, findOffer, localToday, money, discountedPrice, whatsappMessage, whatsappUrl, type Booking } from '@/lib/travel';
 import { ContactDialog } from './contact-dialog';
 
 function CitySelect({ label, value, onChange, error }: { label: string; value: string; onChange: (value: string) => void; error?: string }) {
@@ -42,9 +42,9 @@ export function BookingForm({ initialOrigin = '', initialDestination = '' }: { i
       <div className="form-field quantity"><label htmlFor="passengers">Passageiros</label><div className="field-control"><Users size={18} /><input id="passengers" type="number" min="1" max="20" value={Number.isNaN(passengers) ? '' : passengers} onChange={e => { setPassengers(e.target.valueAsNumber); changed(); }} aria-invalid={!!errors['passengers']} /></div>{errors['passengers'] && <span className="field-error">{errors['passengers']}</span>}</div>
       <Button type="submit" className="btn-red search-button"><Search size={18} /> Consultar ofertas</Button>
     </div>{Object.keys(errors).length > 0 && <p className="form-alert" role="alert">Confira os campos indicados para consultar sua viagem.</p>}
-    {!result && <p className="booking-note"><Info size={14} /> {selected ? `Preço demonstrativo desta rota: ${money(selected.price)} por passagem. Confirme disponibilidade e valores.` : 'Valores demonstrativos. Disponibilidade, horários e tarifas sujeitos à confirmação.'}</p>}
+    {!result && <p className="booking-note"><Info size={14} /> {selected ? `Preço demonstrativo: ${money(discountedPrice(selected.price))} com 10% OFF (antes ${money(selected.price)}). Confirme disponibilidade e valores.` : 'Valores demonstrativos. Disponibilidade, horários e tarifas sujeitos à confirmação.'}</p>}
     </form>
-    {result && <div className="search-result" role="status"><div><span className="eyebrow">SUA CONSULTA</span><h3>{result.origin} <ArrowRight size={20} /> {result.destination}</h3><p>{result.date.split('-').reverse().join('/')} · {result.tickets} {result.tickets === 1 ? 'passagem' : 'passagens'} · {result.passengers} {result.passengers === 1 ? 'passageiro' : 'passageiros'}</p><small>{selected ? 'Preço demonstrativo por passagem' : 'Esta rota não possui preço demonstrativo cadastrado.'}</small><strong>{selected ? money(selected.price) : 'Valor a consultar'}</strong><p className="result-disclaimer">Esta consulta não reserva ou confirma passagens. Consulte disponibilidade e valores finais.</p></div><Button className="btn-red" onClick={request}><MessageCircle size={18} /> Solicitar pelo WhatsApp</Button></div>}
+    {result && <div className="search-result" role="status"><div><span className="eyebrow">SUA CONSULTA</span><h3>{result.origin} <ArrowRight size={20} /> {result.destination}</h3><p>{result.date.split('-').reverse().join('/')} · {result.tickets} {result.tickets === 1 ? 'passagem' : 'passagens'} · {result.passengers} {result.passengers === 1 ? 'passageiro' : 'passageiros'}</p><small>{selected ? 'Preço demonstrativo por passagem · 10% OFF' : 'Esta rota não possui preço demonstrativo cadastrado.'}</small>{selected && <del className="old-price">{money(selected.price)}</del>}<strong>{selected ? money(discountedPrice(selected.price)) : 'Valor a consultar'}</strong><p className="result-disclaimer">Esta consulta não reserva ou confirma passagens. Consulte disponibilidade e valores finais.</p></div><Button className="btn-red" onClick={request}><MessageCircle size={18} /> Solicitar pelo WhatsApp</Button></div>}
     <ContactDialog open={contactOpen} onOpenChange={setContactOpen} message={result ? whatsappMessage(result) : ''} />
   </div>;
 }
