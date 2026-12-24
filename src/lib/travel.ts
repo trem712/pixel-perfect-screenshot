@@ -1,4 +1,7 @@
 import { z } from 'zod';
+
+// Imagens públicas do Wikimedia Commons; assim não dependem do armazenamento interno da Lovable.
+const commons = (file: string) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}`;
 import floripa from '@/assets/florianopolis.asset.json';
 import curitiba from '@/assets/curitiba.asset.json';
 import balneario from '@/assets/balneario.asset.json';
@@ -16,14 +19,14 @@ import leito from '@/assets/leito.asset.json';
 export const WHATSAPP_LINK = 'https://api.whatsapp.com/send/?phone=5511967174108&text=Ol%C3%A1%21+Tenho+interesse+em+uma+viagem+e+gostaria+de+saber+mais+sobre+os+destinos%2C+valores+e+disponibilidade.&type=phone_number&app_absent=0';
 export const SOCIAL_LINKS: { name: string; url: string }[] = [];
 export const destinations = [
-  { id: 'florianopolis', name: 'Florianópolis', state: 'Santa Catarina', uf: 'SC', image: floripa.url, description: 'Entre a Ponte Hercílio Luz e praias de águas cristalinas, descubra os encantos da Ilha da Magia.' },
-  { id: 'curitiba', name: 'Curitiba', state: 'Paraná', uf: 'PR', image: curitiba.url, description: 'O Jardim Botânico, a Ópera de Arame e parques cheios de verde esperam por você.' },
-  { id: 'balneario', name: 'Balneário Camboriú', state: 'Santa Catarina', uf: 'SC', image: balneario.url, description: 'A energia da Praia Central e a vista da FG Big Wheel tornam cada momento especial.' },
-  { id: 'rio', name: 'Rio de Janeiro', state: 'Rio de Janeiro', uf: 'RJ', image: rio.url, description: 'Do Cristo Redentor ao Pão de Açúcar, uma cidade que encanta em cada paisagem.' },
-  { id: 'sao-paulo', name: 'São Paulo', state: 'São Paulo', uf: 'SP', image: saoPaulo.url, description: 'Cultura, gastronomia e novas descobertas na Avenida Paulista e no icônico MASP.' },
-  { id: 'joinville', name: 'Joinville', state: 'Santa Catarina', uf: 'SC', image: joinville.url, description: 'Conheça as paisagens da cidade, seus jardins e a vista panorâmica do Mirante de Joinville.' },
-  { id: 'porto-alegre', name: 'Porto Alegre', state: 'Rio Grande do Sul', uf: 'RS', image: portoAlegre.url, description: 'Um pôr do sol na Orla do Guaíba e um passeio pelo Parque Farroupilha para guardar na memória.' },
-  { id: 'foz', name: 'Foz do Iguaçu', state: 'Paraná', uf: 'PR', image: foz.url, description: 'Sinta a força das Cataratas do Iguaçu e explore a natureza do Parque Nacional.' },
+  { id: 'florianopolis', name: 'Florianópolis', state: 'Santa Catarina', uf: 'SC', image: commons('Ponte Hercilio Luz - Florianopolis - Santa Catarina.jpg'), description: 'Entre a Ponte Hercílio Luz e praias de águas cristalinas, descubra os encantos da Ilha da Magia.' },
+  { id: 'curitiba', name: 'Curitiba', state: 'Paraná', uf: 'PR', image: commons('Curitiba Botanic Garden.jpg'), description: 'O Jardim Botânico, a Ópera de Arame e parques cheios de verde esperam por você.' },
+  { id: 'balneario', name: 'Balneário Camboriú', state: 'Santa Catarina', uf: 'SC', image: commons('Orla da Praia Central, Balneário Camboriú SC.JPG'), description: 'A energia da Praia Central e a vista da FG Big Wheel tornam cada momento especial.' },
+  { id: 'rio', name: 'Rio de Janeiro', state: 'Rio de Janeiro', uf: 'RJ', image: commons('Cidade Maravilhosa.jpg'), description: 'Do Cristo Redentor ao Pão de Açúcar, uma cidade que encanta em cada paisagem.' },
+  { id: 'sao-paulo', name: 'São Paulo', state: 'São Paulo', uf: 'SP', image: commons('Vista aérea de la Avenida Paulista de São Paulo 02.jpg'), description: 'Cultura, gastronomia e novas descobertas na Avenida Paulista e no icônico MASP.' },
+  { id: 'joinville', name: 'Joinville', state: 'Santa Catarina', uf: 'SC', image: commons('Holz Hotel, Joinville, Santa Catarina (2003).jpg'), description: 'Conheça as paisagens da cidade, seus jardins e a vista panorâmica do Mirante de Joinville.' },
+  { id: 'porto-alegre', name: 'Porto Alegre', state: 'Rio Grande do Sul', uf: 'RS', image: commons('IBPA 17398 - Vista aérea da Orla Moacyr Scliar, na capital. O - 2018-10-02 - Luciano Lanes-PMPA (cropped).jpg'), description: 'Um pôr do sol na Orla do Guaíba e um passeio pelo Parque Farroupilha para guardar na memória.' },
+  { id: 'foz', name: 'Foz do Iguaçu', state: 'Paraná', uf: 'PR', image: commons('Aerial Foz de Iguaçu 26 Nov 2005.jpg'), description: 'Sinta a força das Cataratas do Iguaçu e explore a natureza do Parque Nacional.' },
 ];
 export const states = ['Todos', 'Paraná', 'Santa Catarina', 'Rio Grande do Sul', 'São Paulo', 'Rio de Janeiro'];
 export const cities = destinations.map(d => d.name);
@@ -44,10 +47,10 @@ export const offers: TravelOffer[] = [
   { id: 12, origin: 'São Paulo', destination: 'Curitiba', price: 89.90 },
 ];
 export const categories = [
-  { name: 'Convencional', tag: 'O essencial para viajar', image: convencional.url, text: 'Uma opção prática para quem busca uma viagem simples e confortável.' },
-  { name: 'Executivo', tag: 'Mais espaço, mais conforto', image: executivo.url, text: 'Uma experiência de viagem com mais espaço e poltronas confortáveis.' },
-  { name: 'Semi-leito', tag: 'Relaxe durante o caminho', image: semiLeito.url, text: 'Poltronas com maior reclinação para descansar ao longo do trajeto.' },
-  { name: 'Leito', tag: 'Seu descanso em primeiro lugar', image: leito.url, text: 'Uma proposta de conforto ampliado para aproveitar a viagem descansando.' },
+  { name: 'Convencional', tag: 'O essencial para viajar', image: commons('Moving Bus on the Road.jpg'), text: 'Uma opção prática para quem busca uma viagem simples e confortável.' },
+  { name: 'Executivo', tag: 'Mais espaço, mais conforto', image: commons('Bus moving on the road.jpg'), text: 'Uma experiência de viagem com mais espaço e poltronas confortáveis.' },
+  { name: 'Semi-leito', tag: 'Relaxe durante o caminho', image: commons('Bus overtaking on highway to Hue, Vietnam - Flickr - David McKelvey.jpg'), text: 'Poltronas com maior reclinação para descansar ao longo do trajeto.' },
+  { name: 'Leito', tag: 'Seu descanso em primeiro lugar', image: commons('Bus on route.jpeg'), text: 'Uma proposta de conforto ampliado para aproveitar a viagem descansando.' },
 ];
 export const faqs = [
   { question: 'Como solicitar uma passagem?', answer: 'Selecione a origem, o destino, a data e as quantidades no formulário. Consulte o preço demonstrativo e use “Solicitar pelo WhatsApp”. Quando o atendimento estiver configurado, a mensagem será aberta para você revisar e enviar.' },
