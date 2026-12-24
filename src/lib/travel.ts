@@ -33,18 +33,18 @@ export const cities = destinations.map(d => d.name);
 export interface TravelOffer { id: number; origin: string; destination: string; price: number; promoPrice: number }
 // Demonstrative, editable values supplied in the brief. Not live fares or inventory.
 export const offers: TravelOffer[] = [
-  { id: 1, origin: 'Curitiba', destination: 'Florianópolis', price: 89.90, promoPrice: 80.90 },
-  { id: 2, origin: 'Florianópolis', destination: 'Curitiba', price: 94.90, promoPrice: 84.99 },
-  { id: 3, origin: 'Curitiba', destination: 'Balneário Camboriú', price: 69.90, promoPrice: 62.90 },
-  { id: 4, origin: 'Balneário Camboriú', destination: 'Curitiba', price: 74.90, promoPrice: 66.99 },
-  { id: 5, origin: 'São Paulo', destination: 'Rio de Janeiro', price: 109.90, promoPrice: 98.90 },
-  { id: 6, origin: 'Rio de Janeiro', destination: 'São Paulo', price: 104.90, promoPrice: 93.99 },
-  { id: 7, origin: 'Curitiba', destination: 'Joinville', price: 59.90, promoPrice: 53.90 },
-  { id: 8, origin: 'Joinville', destination: 'Curitiba', price: 64.90, promoPrice: 57.99 },
-  { id: 9, origin: 'Florianópolis', destination: 'Porto Alegre', price: 89.90, promoPrice: 80.90 },
-  { id: 10, origin: 'Porto Alegre', destination: 'Florianópolis', price: 94.90, promoPrice: 84.99 },
-  { id: 11, origin: 'Curitiba', destination: 'Foz do Iguaçu', price: 119.90, promoPrice: 107.90 },
-  { id: 12, origin: 'São Paulo', destination: 'Curitiba', price: 109.90, promoPrice: 98.90 },
+  { id: 1, origin: 'Curitiba', destination: 'Florianópolis', price: 89.90, promoPrice: 77.66 },
+  { id: 2, origin: 'Florianópolis', destination: 'Curitiba', price: 94.90, promoPrice: 81.59 },
+  { id: 3, origin: 'Curitiba', destination: 'Balneário Camboriú', price: 69.90, promoPrice: 60.38 },
+  { id: 4, origin: 'Balneário Camboriú', destination: 'Curitiba', price: 74.90, promoPrice: 64.31 },
+  { id: 5, origin: 'São Paulo', destination: 'Rio de Janeiro', price: 109.90, promoPrice: 94.94 },
+  { id: 6, origin: 'Rio de Janeiro', destination: 'São Paulo', price: 104.90, promoPrice: 90.23 },
+  { id: 7, origin: 'Curitiba', destination: 'Joinville', price: 59.90, promoPrice: 51.74 },
+  { id: 8, origin: 'Joinville', destination: 'Curitiba', price: 64.90, promoPrice: 55.67 },
+  { id: 9, origin: 'Florianópolis', destination: 'Porto Alegre', price: 89.90, promoPrice: 77.66 },
+  { id: 10, origin: 'Porto Alegre', destination: 'Florianópolis', price: 94.90, promoPrice: 81.59 },
+  { id: 11, origin: 'Curitiba', destination: 'Foz do Iguaçu', price: 119.90, promoPrice: 103.58 },
+  { id: 12, origin: 'São Paulo', destination: 'Curitiba', price: 109.90, promoPrice: 94.94 },
 ];
 export const categories = [
   { name: 'Convencional', tag: 'O essencial para viajar', image: commons('Moving Bus on the Road.jpg'), text: 'Uma opção prática para quem busca uma viagem simples e confortável.' },
