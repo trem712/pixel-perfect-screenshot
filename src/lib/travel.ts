@@ -49,7 +49,7 @@ export const offers: TravelOffer[] = [
 export const categories = [
   { name: 'Convencional', tag: 'O essencial para viajar', image: commons('Moving Bus on the Road.jpg'), text: 'Uma opção prática para quem busca uma viagem simples e confortável.' },
   { name: 'Executivo', tag: 'Mais espaço, mais conforto', image: commons('Bus moving on the road.jpg'), text: 'Uma experiência de viagem com mais espaço e poltronas confortáveis.' },
-  { name: 'Semi-leito', tag: 'Relaxe durante o caminho', image: commons('Bus overtaking on highway to Hue, Vietnam - Flickr - David McKelvey.jpg'), text: 'Poltronas com maior reclinação para descansar ao longo do trajeto.' },
+  { name: 'Semi-leito', tag: 'Relaxe durante o caminho', image: commons('D678-93501-RG620VBN-inside-1C.jpg'), text: 'Poltronas com maior reclinação para descansar ao longo do trajeto.' },
   { name: 'Leito', tag: 'Seu descanso em primeiro lugar', image: commons('Bus on route.jpeg'), text: 'Uma proposta de conforto ampliado para aproveitar a viagem descansando.' },
 ];
 export const faqs = [
