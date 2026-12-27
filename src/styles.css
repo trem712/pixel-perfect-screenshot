@@ -249,3 +249,17 @@ h2 { color: var(--primary); font-size: 31px; font-weight: 800; letter-spacing: -
  .page-intro { padding: 25px 0 36px; } .breadcrumb { margin-bottom: 25px; } .page-intro h1 { font-size: 31px; letter-spacing: -1px; } .page-intro p { font-size: 13px; } .inner-booking { padding-top: 25px; } .about-section { grid-template-columns: 1fr; gap: 27px; } .about-section>img { height: 240px; } .contact-section { grid-template-columns: 1fr; } .contact-section article { padding: 25px; } .contact-section h2 { font-size: 22px; } .contact-note { align-items: start; padding: 16px; } .contact-note p { font-size: 11px; } .legal-content { padding: 30px 0 55px; } .legal-content h2 { font-size: 22px; } .legal-content p { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
+
+
+.reviews-summary { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:28px 32px; border:1px solid var(--border); border-radius:12px; background:var(--card); margin-bottom:28px; }
+.reviews-summary strong { display:block; color:var(--primary); font:800 38px/1 var(--font-heading); }
+.reviews-summary p { color:var(--muted-foreground); font-size:12px; margin-top:8px; }
+.reviews-summary-stars { color:#d99a18; letter-spacing:3px; font-size:20px; white-space:nowrap; }
+.reviews-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.review-card { border:1px solid var(--border); border-radius:11px; background:var(--card); padding:25px; box-shadow:0 8px 24px oklch(.25 .04 255 / .035); }
+.review-stars { color:#d99a18; font-size:17px; letter-spacing:2px; margin-bottom:17px; }
+.review-card h2 { color:var(--primary); font-size:16px; font-weight:750; margin-bottom:11px; }
+.review-card p { color:var(--muted-foreground); font-size:13px; line-height:1.85; }
+.review-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; padding-top:15px; border-top:1px solid var(--border); color:var(--muted-foreground); font-size:10px; }
+.review-verified { display:inline-flex; align-items:center; gap:6px; color:var(--primary); font-weight:650; }
+@media (max-width:600px) { .reviews-summary { align-items:flex-start; flex-direction:column; padding:22px; gap:15px; } .reviews-grid { grid-template-columns:1fr; gap:15px; } .review-card { padding:21px; } }
