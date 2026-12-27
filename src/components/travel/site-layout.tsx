@@ -4,7 +4,7 @@ import { ArrowUpRight, BusFront, Menu, X, MessageCircle, MapPin, Ticket } from '
 import { Button } from '@/components/ui/button';
 import { SOCIAL_LINKS, whatsappUrl } from '@/lib/travel';
 import { ContactDialog } from './contact-dialog';
-const navigation = [{ label: 'Início', to: '/' }, { label: 'Passagens', to: '/passagens' }, { label: 'Destinos', to: '/destinos' }, { label: 'Ofertas', to: '/ofertas' }, { label: 'Sobre nós', to: '/sobre' }, { label: 'Contato', to: '/contato' }] as const;
+const navigation = [{ label: 'Início', to: '/' }, { label: 'Passagens', to: '/passagens' }, { label: 'Destinos', to: '/destinos' }, { label: 'Ofertas', to: '/ofertas' }, { label: 'Avaliações', to: '/avaliacoes' }, { label: 'Sobre nós', to: '/sobre' }, { label: 'Contato', to: '/contato' }] as const;
 export function Brand() { return <span className="brand"><span className="brand-mark"><BusFront size={29} strokeWidth={1.7} /></span><span className="brand-word"><span>EXPRESSO</span><strong>DO SUL<span className="brand-dot">.</span></strong></span></span>; }
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
