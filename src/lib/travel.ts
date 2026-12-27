@@ -47,10 +47,7 @@ export const offers: TravelOffer[] = [
   { id: 12, origin: 'São Paulo', destination: 'Curitiba', price: 109.90, promoPrice: 94.94 },
 ];
 export const categories = [
-  { name: 'Convencional', tag: 'O essencial para viajar', image: commons('Moving Bus on the Road.jpg'), text: 'Uma opção prática para quem busca uma viagem simples e confortável.' },
-  { name: 'Executivo', tag: 'Mais espaço, mais conforto', image: commons('Bus moving on the road.jpg'), text: 'Uma experiência de viagem com mais espaço e poltronas confortáveis.' },
-  { name: 'Semi-leito', tag: 'Relaxe durante o caminho', image: 'https://asset.kompas.com/crops/WrhSgfhsfqNBWKWZkxxUPDdSKI4%3D/0x133%3A1600x1200/750x500/data/photo/2022/12/09/6392f57697699.jpeg', text: 'Poltronas com maior reclinação para descansar ao longo do trajeto.' },
-  { name: 'Leito', tag: 'Seu descanso em primeiro lugar', image: commons('Bus on route.jpeg'), text: 'Uma proposta de conforto ampliado para aproveitar a viagem descansando.' },
+  { name: 'Convencional', tag: 'Conforto para seguir viagem', image: 'https://cdn.temporadalivre.com/uploads/editor/pictures/614df2b51dfd/content_jonathan-borba-LnggkK8864c-unsplash.jpg', text: 'A categoria disponível na Expresso do Sul para quem busca uma viagem prática e confortável.' },
 ];
 export const faqs = [
   { question: 'Como solicitar uma passagem?', answer: 'Selecione a origem, o destino, a data e as quantidades no formulário. Consulte o preço demonstrativo e use “Solicitar pelo WhatsApp”. Quando o atendimento estiver configurado, a mensagem será aberta para você revisar e enviar.' },
